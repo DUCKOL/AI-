@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 辅助论文写作指令大全</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+<style>
+    :root {
+        --primary-color: #0d6efd;
+        --secondary-color: #6c757d;
+        --success-color: #198754;
+        --warning-color: #ffc107;
+        --danger-color: #dc3545;
+        --info-color: #0dcaf0;
+        --light-bg: #f8f9fa;
+        --dark-text: #212529;
+        --body-bg: #f4f7fc;
+        --card-bg: #ffffff;
+        --border-color: #dee2e6;
+    }
+    html, body {
+        scroll-behavior: smooth;
+    }
+    body {
+        font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.8;
+        background-color: var(--body-bg);
+        color: #374151;
+        margin: 0;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+    .container {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 25px 35px;
+        background-color: var(--card-bg);
+        border-radius: .6rem;
+        box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.07);
+    }
+    h1, h2, h3, h4, h5 {
+        color: var(--dark-text);
+        margin: 1.8em 0 1em;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        line-height: 1.3;
+    }
+    h1 {
+        font-size: 2.8rem;
+        letter-spacing: -1px;
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: .5em;
+        margin: 0 0 1em;
+        color: #004a99;
+    }
+    h2 {
+        font-size: 2.2rem;
+        border-bottom: 1px solid #eef2f5;
+        padding-bottom: .5em;
+        margin-top: 2.8em;
+    }
+    h3 {
+        font-size: 1.7rem;
+        margin-top: 2.5em;
+        color: #34495e;
+    }
+    h4 {
+        font-size: 1.3rem;
+        margin-top: 2em;
+        color: #2c3e50;
+    }
+    h5 {
+        font-size: 1.15rem;
+    }
+    .material-icons-outlined {
+        vertical-align: middle;
+        font-size: 1.2em;
+        margin-right: .5em;
+    }
+    h1 .material-icons-outlined { font-size: 1.3em; margin-right: .5em; }
+    h2 .material-icons-outlined { color: var(--primary-color); }
+    h3 .material-icons-outlined { color: var(--info-color); }
+    h4 .material-icons-outlined { color: var(--success-color); }
+    .intro {
+        background-color: #eef2f7;
+        padding: 20px;
+        border-radius: .45rem;
+        margin: 1.5em 0;
+        border-left: 5px solid var(--primary-color);
+    }
+    .intro p {
+        margin: 0;
+        font-size: 1.05rem;
+        color: #2c3e50;
+    }
+    .prompt-card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: .45rem;
+        padding: 20px 22px;
+        box-shadow: 0 3px 8px rgba(0,0,0,.04);
+        margin-top: 1.5em;
+    }
+    .prompt-card-header {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: #0056b3;
+        margin: 0 0 1em;
+        display: flex;
+        align-items: center;
+    }
+    .prompt-card-header .material-icons-outlined {
+        color: var(--primary-color);
+        margin-right: .5em;
+    }
+    .prompt-template {
+        background-color: var(--light-bg);
+        border: 1px solid var(--border-color);
+        border-radius: .35rem;
+        padding: 15px;
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+        font-size: .95rem;
+        color: #343a40;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+    .prompt-template span {
+        color: #c7254e;
+        background-color: #f9f2f4;
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-weight: 500;
+    }
+    .section-divider {
+        border: 0;
+        height: 1px;
+        background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0));
+        margin: 4em 0;
+    }
+    .advanced-section h2 .material-icons-outlined { color: #6f42c1; }
+    .advanced-section h3 { color: #ae4cc7; }
+    .advanced-section h4 { color: #d63384; }
+    ul, ol {
+        padding-left: 25px;
+        color: #495057;
+    }
+    li {
+        margin-bottom: 1em;
+    }
+    strong, .strong-emphasis {
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+    .color-highlight { color: var(--danger-color); font-weight: bold; }
+    .list-card {
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 1em;
+    }
+    .list-card ul { list-style-type: none; padding-left: 0; }
+    .list-card li {
+        padding-left: 1.5em;
+        position: relative;
+    }
+    .list-card li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--success-color);
+        font-weight: bold;
+    }
+    .tool-link-card {
+        background: linear-gradient(135deg, #f3f4f6, #e9ecef);
+        padding: 20px;
+        border-radius: .45rem;
+        text-align: center;
+        margin-top: 1em;
+    }
+    .tool-link-card a {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #0056b3;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+    .tool-link-card a:hover { text-decoration: underline; }
+    @media (max-width: 768px) {
+        body { padding: 5px; }
+        .container { padding: 15px; }
+        h1 { font-size: 2rem; }
+        h2 { font-size: 1.7rem; }
+        h3 { font-size: 1.4rem; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1><span class="material-icons-outlined">auto_awesome</span>AI 辅助论文写作指令大全</h1>
+    <div class="intro">
+        <p>本文档整合了从初级到进阶的 AI 指令，旨在全面覆盖论文写作的各个环节。初级指令满足基本需求，进阶指令则提供更深度、专业的支持。</p>
+    </div>
+
+    <!-- 初级指令 -->
+    <section id="primary-instructions">
+        <h2><span class="material-icons-outlined">school</span>初级指令</h2>
+        
+        <h3><span class="material-icons-outlined">lightbulb</span>1、拟定选题</h3>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">search</span>模板 1: 结合热点</h5>
+            <div class="prompt-template">我是 <span>XX</span> 专业学生，硕士/博士学历，想研究 <span>XX</span> 领域，请推荐 <span>8</span> 个/<span>10</span> 个创新且可行的论文选题，要求结合近 <span>3</span> 年行业研究热点，并附上每个选题的研究意义和可能的创新点。</div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">functions</span>模板 2: 基于理论/方法</h5>
+            <div class="prompt-template">基于“<span>XX 理论/方法</span>”研究“<span>XX 对象</span>”，请生成 <span>8</span> 个/<span>10</span> 个具有学术规范性的论文标题，要求体现创新点和研究范式。</div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">explore</span>模板 3: 热门方向</h5>
+            <div class="prompt-template">帮我列出 <span>XX</span> 研究领域中热门的研究方向，要求包含 <span>XX</span> 关键词，基于最新的研究趋势，请推荐 <span>5</span> 个/<span>8</span> 个选题作为我的研究方向，要具有研究意义。</div>
+        </div>
+
+        <h3><span class="material-icons-outlined">list_alt</span>2、生成大纲</h3>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">format_list_bulleted</span>模板 1: 标准大纲</h5>
+            <div class="prompt-template">我想写一篇关于 <span>XX</span> 主题的论文，我的选题方向是 <span>XX</span>，请帮我拟定一份论文大纲。至少需要包含以下部分:标题、摘要、引言、方法、实验、结果、结论、参考文献。</div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">trending_up</span>模板 2: 结合热点</h5>
+            <div class="prompt-template">我的研究方向是 <span>XX</span>，我的选题方式是 <span>XX</span>，请根据近三年内热点论文，帮我生成一份可以展开研究的论文大纲。</div>
+        </div>
+        
+        <h3><span class="material-icons-outlined">find_in_page</span>3、文献综述</h3>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">summarize</span>模板 1: 生成综述</h5>
+            <div class="prompt-template">请为我生成一篇关于 <span>XX</span> 主题的文献综述，要求包括以下部分:研究背景与现状、国内外研究进展、主要研究方法与结论，要求每部分至少引用 <span>5</span> 篇权威文献，并附上每篇文献的核心观点。</div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">edit_document</span>模板 2: 根据已有文献撰写</h5>
+            <div class="prompt-template">我正在研究 <span>XX</span> 领域，请根据以下我提供的文献，帮我撰写一份大约 <span>XX</span> 字数的完整的文献综述。<br><span>[粘贴复制文献]</span></div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">help_outline</span>模板 3: 寻找研究空白</h5>
+            <div class="prompt-template">当前关于 <span>XXX</span> 主题的研究空白是什么?请结合最新文献提出 <span>3</span> 个可能的研究方向，并附上相关文献支持。</div>
+        </div>
+
+        <h3><span class="material-icons-outlined">drive_file_rename_outline</span>4、根据大纲写论文初稿</h3>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">flag</span>研究背景与意义</h5>
+            <div class="prompt-template">请根据我提供的大纲扩写“研究背景与意义”部分，要求结合最新研究趋势，阐述研究的重要性和创新点。<br><span>[粘贴复制大纲内容]</span></div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">biotech</span>研究方法</h5>
+            <div class="prompt-template">请根据我提供的大纲扩写“研究方法”部分，要求详细说明研究设计、样本选择、数据收集方法和数据分析步骤。<br><span>[粘贴复制大綱内容]</span></div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">analytics</span>数据分析与结果</h5>
+            <div class="prompt-template">请根据我提供的大纲扩写“数据分析与结果”部分，要求结合假设和实际数据，详细描述分析过程和结果。<br><span>[粘贴复制大纲内容]</span></div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">comment</span>讨论与建议</h5>
+            <div class="prompt-template">请根据我提供的大纲扩写“讨论与建议”部分，要求结合研究结果和文献，提出理论贡献和实践建议。<br><span>[粘贴复制大纲内容]</span></div>
+        </div>
+        
+        <h3><span class="material-icons-outlined">segment</span>5、引言</h3>
+        <div class="prompt-card">
+             <div class="prompt-template">1. 请帮我撰写一段引言，突出“研究背景”与“研究意义”。<br>2. 请为我提炼该论文的“研究问题与目标”，并与现有文献相对比。<br>3. 请阐述本研究“理论或现实动机”，使读者了解为何该课题值得深入探索。<br>4. 请结合现有研究空白或争议，说明本论文的切入点与可能的创新之处。<br>5. 请在引言结尾概括论文结构，便于读者掌握【后续章节】的安排与内容。</div>
+        </div>
+        
+        <h3><span class="material-icons-outlined">science</span>6、研究方法</h3>
+        <div class="prompt-card">
+            <div class="prompt-template">1. 请根据“研究问题”与“研究目标”，建议我选择适用的研究设计(定量、定性或混合)。<br>2. 请撰写数据采集与样本选择部分，说明“样本来源”与“数据获取流程”。<br>3. 请协助我阐述“变量定义”与“测量指标”，并描述如何确保研究的信任度与效度。<br>4. 请根据“研究方法”(如回归分析、文本分析等)写技术细节与实现步骤。</div>
+        </div>
+        
+        <h3><span class="material-icons-outlined">task_alt</span>7、结论与展望</h3>
+        <div class="prompt-card">
+            <div class="prompt-template">1. 请帮助我撰写一段【研究结论】摘要，涵盖论文的主要发现与学术贡献。<br>2. 请概括本论文对【实践/产业/社会】的潜在影响,并指出可能的实施方案。<br>3. 请分析本研究存在的【局限性】,如样本规模、研究方法或数据来源的不足。<br>4. 请提出【未来研究】的可能方向或需要深入探讨的问题，以利学界或业界参考。<br>5. 请用【200 字】左右的精炼语言为我形成一个完整的结论性段落。</div>
+        </div>
+
+        <h3><span class="material-icons-outlined">spellcheck</span>8、润色与降重</h3>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">style</span>学术化表达</h5>
+            <div class="prompt-template">请将以下段落改为学术化表达，要求语言严谨，逻辑清晰。<br><span>[粘贴复制内容]</span></div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">low_priority</span>重组与改写</h5>
+            <div class="prompt-template">请将以下段落重新组织语言，调整句子顺序，确保逻辑清晰且重复率低。<br><span>[粘贴复制内容]</span></div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">transform</span>同义替换与句式重组</h5>
+            <div class="prompt-template">请用同义词替换、句式重组、增减过渡句的方式改写以下段落，要求原意不变且确保语言通畅。<br><span>[粘贴复制内容]</span></div>
+        </div>
+
+        <h3><span class="material-icons-outlined">favorite_border</span>9、论文致谢</h3>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header"><span class="material-icons-outlined">volunteer_activism</span>撰写致谢</h5>
+            <div class="prompt-template">请帮我撰写一份论文致谢，要求感谢我的导师、我的合作者，我的家人，语言真挚，并注意格式和标点，不少于 <span>200</span> 字。</div>
+        </div>
+    </section>
+
+    <section id="supplementary-instructions">
+        <h2><span class="material-icons-outlined">add_circle_outline</span>补充版本</h2>
+        <div class="list-card">
+            <ul>
+                <li><strong>研究主题确定:</strong> “作为一位研究方法专家，请帮我评估[具体研究领域]中的[具体主题]是否具有研究价值和创新性。请从理论贡献、实践意义和可行性三个维度进行分析。”</li>
+                <li><strong>文献综述规划:</strong> “请帮我设计一个系统的文献综述框架，涉及[研究主题]的核心理论发展脉络、研究现状、研究方法演进和现存争议。需要特别关注最近 5 年的研究进展。”</li>
+                <li><strong>理论框架构建:</strong> “基于现有文献，请帮我构建一个研究[具体问题]的理论框架。需要明确核心概念、变量关系和理论基础，并指出可能的创新点。”</li>
+                <li><strong>研究假说提出:</strong> “根据已构建的理论框架，请帮我推导出合理的研究假设。每个假设需要有充分的理论支持和逻辑推导过程。”</li>
+                <li><strong>研究方法设计:</strong> “请为验证上述研究假设设计合适的研究方法，包括研究范式选择、数据收集方案和分析方法。需要考虑方法的可靠性和有效性。”</li>
+                <li><strong>数据收集计划:</strong> “请帮我设计详细的数据收集方案，包括样本选择标准、样本量确定、数据收集工具和具体操作流程。需要符合学术规范。”</li>
+                <li><strong>问卷设计指导:</strong> “请帮我审查[研究主题]的调查问卷设计，确保问项设置科学合理，能够准确测量研究变量。需要考虑信效度问题。”</li>
+                <li><strong>数据分析策略:</strong> “请为[具体研究数据]制定详细的数据分析计划，包括数据预处理、统计分析方法选择和结果呈现方式。需要符合学术规范。”</li>
+                <li><strong>研究发现总结:</strong> “请帮我系统梳理研究发现，并从理论和实践两个层面分析其意义。需要突出研究的创新性贡献。”</li>
+                <li><strong>论文结构优化:</strong> “请评估我的论文结构是否合理，各章节之间是否逻辑连贯，内容是否完整。需要符合学术论文的标准格式。”</li>
+                <li><strong>引言章节写作:</strong> “请帮我修改论文引言，确保问题提出有说服力，研究目的明确，研究意义充分。需要突出研究的必要性。”</li>
+                <li><strong>文献综述写作:</strong> “请帮我优化文献综述的写作，确保文献梳理全面、脉络清晰、评述到位。需要突出研究空白。”</li>
+                <li><strong>研究方法写作:</strong> “请帮我完善研究方法章节的写作，确保研究设计科学合理，操作过程清晰详实。需要符合学术规范。”</li>
+                <li><strong>研究结果呈现:</strong> “请帮我优化研究结果的呈现方式，包括数据分析过程的描述、统计结果的报告和图表的设计。需要清晰准确。”</li>
+                <li><strong>讨论章节写作:</strong> “请帮我深化讨论章节的写作，确保研究发现的解释合理，与已有研究的对话充分。需要突出理论贡献。”</li>
+                <li><strong>结论部分写作:</strong> “请帮我完善结论部分，确保研究总结准确，理论与实践启示明确，研究局限和展望合理。”</li>
+                <li><strong>学术语言提升:</strong> “请帮我优化论文的学术写作语言，确保表述准确、专业、简洁，符合学术写作规范。”</li>
+                <li><strong>参考文献规范:</strong> “请帮我检查参考文献的格式是否规范，引用是否准确，文献是否具有代表性和时效性。”</li>
+                <li><strong>论文学术查重建议:</strong> “请帮我识别论文中可能存在的学术不端风险，并提供改进建议，确保论文符合学术诚信要求。”</li>
+                <li><strong>答辩准备指导:</strong> “请帮我准备论文答辩，包括如何突出研究亮点、应对可能的质疑，以及准备答辩PPT的建议。”</li>
+            </ul>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- 进阶指令 -->
+    <section id="advanced-instructions" class="advanced-section">
+        <h2><span class="material-icons-outlined">rocket_launch</span>进阶指令 (Advanced Commands)</h2>
+
+        <h3><span class="material-icons-outlined">menu_book</span>文献综述篇 (Literature Review Section)</h3>
+        
+        <h4><span class="material-icons-outlined">filter_1</span>阶段一：研究主题聚焦 (Phase 1: Research Topic Focus)</h4>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">1.1 确定研究边界 (Define Research Boundaries)</h5>
+            <div class="prompt-template">你是一位<span>[xx 领域]</span>专家，请帮我将宽泛的研究主题“<span>[初始主题]</span>”细化为 3 个可操作的子方向。<br>要求:<br>1. 每个方向包含明确的研究对象和方法论<br>2. 标注各方向的文献饱和程度 (高/中/低)<br>3. 指出最具创新潜力的方向</div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">1.2 构建关键词矩阵 (Construct Keyword Matrix)</h5>
+            <div class="prompt-template">请为研究主题"<span>[细化后的子方向]</span>"生成关键词组合策略，需包含：<br>- 3组核心概念关键词（中英文对照）<br>- 2组方法论限定词<br>- 1组时间/地域限定词<br>按以下格式输出:<br>【概念层】：A x B x C<br>【方法层】：D x E<br>【限定层】：F x G</div>
+        </div>
+
+        <h4><span class="material-icons-outlined">filter_2</span>阶段二：文献检索</h4>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">2.1 跨平台检索文献</h5>
+            <div class="prompt-template">请分析这些文献标题：<span>[粘贴文献列表]</span><br>输出:<br>- 高频关键词 TOP5<br>- 被忽视的潜在关联概念<br>- 建议补充的检索关键词</div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">2.2 文献初筛四维评估</h5>
+            <div class="prompt-template">请对以下文献进行初筛（保留/删除）：<span>[粘贴文献信息]</span><br>评估标准:<br>1. 方法论与<span>[你的研究方法]</span>匹配度>60%<br>2. 样本量>理论饱和点（质性研究 n≥30，量化研究 n≥200）<br>3. 发表在 JCR Q1/Q2 期刊<br>4. 近 5 年文献占比≥70%<br>输出格式：| 序号 | 文献标题 | 匹配度 | 建议 | 理由 |</div>
+        </div>
+
+        <h4><span class="material-icons-outlined">filter_3</span>阶段三：文献深度分析</h4>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">3.1 核心文献解析 (AMFC框架)</h5>
+            <div class="prompt-template">你作为<span>[XX 领域]</span>资深研究员，请用 AMFC 框架解析以下文献：<span>[上传 PDF 或摘要]</span><br>要求:<br>1. 理论锚点(Anchor): 指出支撑研究的核心理论<br>2. 方法论(Methodology): 实验设计的创新与局限<br>3. 发现(Findings): 用“结论-证据-强度”结构呈现<br>4. 争议(Controversy): 指出结论的可争议点</div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">3.2 对比分析</h5>
+            <div class="prompt-template">请对比分析以下 10 篇文献：<span>[文献列表]</span><br>输出:<br>1. 绘制方法论演进时间轴<br>2. 用表格呈现相互矛盾的结论（至少 3 组）<br>3. 生成理论冲突关系图 （节点为理论，边为冲突关系）</div>
+        </div>
+        
+        <h4><span class="material-icons-outlined">filter_4</span>阶段四：综述结构化写作</h4>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">4.1 生成逻辑框架</h5>
+            <div class="prompt-template">基于<span>[时间演进/学派争议/方法论]</span>的维度，为“<span>[研究主题]</span>”设计文献综述框架。<br>要求:<br>1. 包含三级标题体系<br>2. 每个二级标题下标注关键文献（3-5 篇）<br>3. 用不同颜色<span class="color-highlight">标注研究空白区</span></div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">4.2 段落生成</h5>
+            <div class="prompt-template">请撰写关于“<span>[具体子主题]</span>”的综述段落。<br>要求:<br>1. 采用“总-分-评”结构<br>2. 包含 3 篇核心文献对比<br>3. 突出方法论差异的影响<br>4. 用<span class="color-highlight">红色标出需要人工核实的部分</span></div>
+        </div>
+
+        <h4><span class="material-icons-outlined">filter_5</span>阶段五：质量提升与润色</h4>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">5.1 学术语言校准</h5>
+            <div class="prompt-template">请将以下段落升级为学术写作风格：<span>[原始段落]</span><br>要求:<br>1. 使用被动语态和名词化结构<br>2. 添加 3 个以上理论引用<br>3. 减少“首先、其次、此外”等转折词连接词<br>4. 字数控制在<span>[xx 字]</span>之间</div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">5.2 逻辑漏洞检测</h5>
+            <div class="prompt-template">请检查以下段落是否存在逻辑问题：<span>[文献综述段落]</span><br>检测维度:<br>1. 时间线断层（相邻研究间隔>5年需说明）<br>2. 学派归类矛盾（同一作者不应出现在对立学派）<br>3. 方法论演进缺失（缺少技术迭代关键节点说明）</div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">5.3 文献引用自动化</h5>
+            <div class="prompt-template">请将以下文献按 APA 7th 格式标准化：<span>[文献列表]</span><br>要求:<br>1. 中文文献双语对照显示<br>2. DOI 链接统一放置末尾<br>3. 标注 JCR 分区（如 Q1/Q2）</div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">5.4 可视化增强</h5>
+            <div class="prompt-template">基于以下文献数据：<span>[粘贴文献分析结果]</span><br>请生成:<br>1. 研究方法分布旭日图（内环方法论类型，外环具体技术）<br>2. 理论演进桑基图（左列基础理论，右列应用领域）<br>3. 研究趋势折线图（X 轴年份，Y 轴文献数量/效应值）<br>输出要求：提供可直接导入 OriginPro 的 CSV 数据表</div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">5.5 段落衔接优化</h5>
+            <div class="prompt-template">请用‘理论奠基-方法突破-应用挑战’的逻辑链重写以下段落：<span>[粘贴内容]</span></div>
+        </div>
+        <div class="prompt-card">
+            <h5 class="prompt-card-header">5.6 学术术语替换</h5>
+            <div class="prompt-template">将以下口语化表达转换为学术用语：例如：‘大家发现’→‘已有共识表明’；‘搞不清楚’→‘机制尚不明确’</div>
+        </div>
+        
+        <h3><span class="material-icons-outlined">device_hub</span>补充指令</h3>
+        <div class="list-card">
+            <ul>
+                <li>生成近十年<strong class="strong-emphasis">[研究领域]</strong>里程碑事件时间轴，要求标注关键文献突破点与引用峰值年份。</li>
+                <li>构建<strong class="strong-emphasis">[理论框架]</strong>演变图谱，需包含学派分支、核心假设迭代及方法论演进路径。</li>
+                <li>设计跨学科文献比较矩阵（5x5 维度），对比<strong class="strong-emphasis">[领域 A]</strong>与<strong class="strong-emphasis">[领域 B]</strong>在<strong class="strong-emphasis">[研究问题]</strong>上的方法论差异。</li>
+                <li>输出<strong class="strong-emphasis">[关键词]</strong>共被引网络分析报告，附 Citespace/VOSviewer 可视图谱生成教程。</li>
+                <li>创建争议性文献 SWOT 分析表，要求包含理论漏洞、实证缺陷、创新潜力三个维度。</li>
+                <li>生成文献方法论质量评估模板（含信效度、样本量、因果推断等 10 项指标）。</li>
+                <li>构建灰色文献整合框架，制定非期刊类研究成果（如政策文件/行业报告）的引用规范。</li>
+                <li>设计文献检索策略优化方案，包含布尔逻辑组合式、数据库筛选公式与查全率验证方法。</li>
+                <li>输出经典理论现代诠释路径图，要求标注与<strong class="strong-emphasis">[新技术/新现象]</strong>的适配性改造节点。</li>
+                <li>生成跨文化研究文献对比报告，需突出方法论本土化改造的可行性路径。</li>
+            </ul>
+        </div>
+        
+        <h3><span class="material-icons-outlined">category</span>高级指令分类</h3>
+        
+        <h4><span class="material-icons-outlined">account_tree</span>一、理论框架构建类</h4>
+        <div class="list-card">
+            <ul>
+                <li><strong>【范式演进】</strong>梳理近十年本领域核心理论的演变路径,分析三次以上范式转移的触发机制及学术影响(附时间轴图示)。</li>
+                <li><strong>【概念辨析】</strong>针对 5 组关键术语的学术争议,建立包含定义域、适用情境、局限性的三维比较矩阵。</li>
+                <li><strong>【模型批判】</strong>选取 3 个经典理论模型,从假设条件、解释力度、实证适配度三个维度进行批判性解构。</li>
+            </ul>
+        </div>
+        
+        <h4><span class="material-icons-outlined">analytics</span>二、方法论分析类</h4>
+        <div class="list-card">
+            <ul>
+                <li><strong>【方法谱系】</strong>绘制研究方法演进图谱,标注关键技术创新节点及其对研究效度的提升贡献。</li>
+                <li><strong>【工具验证】</strong>系统评估 10 种主流研究工具的效度-信度平衡关系,建立工具选择决策树模型。</li>
+                <li><strong>【数据革命】</strong>量化分析大数据技术引入前后研究设计范式的结构性转变(附 2000-2023 年方法学文献计量分析)。</li>
+            </ul>
+        </div>
+        
+        <h4><span class="material-icons-outlined">manage_search</span>三、研究脉络梳理类</h4>
+        <div class="list-card">
+            <ul>
+                <li><strong>【学术流派】</strong>识别领域内三大研究阵营,绘制其代表人物-核心观点-方法论特征的知识图谱。</li>
+                <li><strong>【争议焦点】</strong>运用主题建模技术提取近五年高频争议话题,构建学术论争的博弈关系网络。</li>
+                <li><strong>【跨国比较】</strong>建立包含文化维度、制度背景、发展阶段的三位一体跨国研究比较框架。</li>
+            </ul>
+        </div>
+        
+        <h4><span class="material-icons-outlined">trending_up</span>四、前沿趋势研判类</h4>
+        <div class="list-card">
+            <ul>
+                <li><strong>【技术融合】</strong>预测人工智能与领域研究的融合路径,识别 3 个潜在突破方向及技术伦理风险。</li>
+                <li><strong>【学科跨界】</strong>分析本领域与相邻学科的交叉渗透趋势,提出新的学科增长点理论假设。</li>
+                <li><strong>【范式预测】</strong>基于科学计量学指标,构建研究热点的生命周期曲线,预测未来五年重点方向。</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="tools">
+        <h2><span class="material-icons-outlined">build_circle</span>AI 文献综述写作工具</h2>
+        <div class="prompt-card">
+            <div class="tool-link-card">
+                <a href="https://storm.genie.stanford.edu/" target="_blank">Stanford STORM</a>
+            </div>
+            <div class="tool-link-card">
+                <a href="https://scispace.com/" target="_blank">SciSpace</a>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>
